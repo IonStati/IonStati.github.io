@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="description" content="Technology advisory, architecture, and technical delivery across disciplines and systems.">
+  <meta name="author" content="stati.org">
+  <link rel="canonical" href="https://ion.stati.org/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="stati.org">
+  <meta property="og:title" content="stati.org — Digital &amp; Technology Practice">
+  <meta property="og:description" content="Technology advisory, architecture, and technical delivery across disciplines and systems.">
+  <meta property="og:url" content="https://ion.stati.org/">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="stati.org — Digital &amp; Technology Practice">
+  <meta name="twitter:description" content="Technology advisory, architecture, and technical delivery across disciplines and systems.">
+  <title>Across the Technology Landscape | stati.org</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1220;
+      --surface: #101a2b;
+      --text: #e8edf5;
+      --muted: #9aa8bb;
+      --quiet: #8494ab;
+      --line: rgba(159, 178, 204, .24);
+      --accent: #70c8ee;
+      --accent-soft: rgba(112, 200, 238, .1);
+      --green: #83d49b;
+      --fx-rain: #38bdf8;   /* Matrix glyph colour, read by the script */
+      --cursor: var(--green);
+      --content: 1080px;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .skip-link {
+      position: absolute; top: 12px; left: 12px; z-index: 30;
+      padding: 10px 14px; transform: translateY(-160%);
+      background: var(--text); color: var(--bg); border-radius: 6px;
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .shell { width: min(var(--content), calc(100% - 64px)); margin-inline: auto; }
+    .site-header {
+      min-height: 84px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .greetings {
+      display: inline-flex; align-items: center; flex-wrap: wrap; gap: 0;
+      color: var(--muted); font: 600 1.05rem/1.5 var(--mono);
+      letter-spacing: -.02em; white-space: nowrap;
+    }
+    .greetings .separator { color: var(--quiet); padding-inline: .62em; }
+    .greeting-trigger {
+      appearance: none; border: 0; padding: 8px 0; margin: -8px 0;
+      color: var(--text); background: transparent; font: inherit;
+      letter-spacing: inherit; cursor: pointer; border-radius: 2px;
+      text-decoration: underline; text-decoration-color: transparent;
+      text-underline-offset: 4px;
+      transition: color .2s, text-decoration-color .2s;
+    }
+    .greeting-trigger:hover, .greeting-trigger[aria-pressed="true"] {
+      color: var(--green); text-decoration-color: currentColor;
+    }
+    .greeting-trigger:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+    .header-meta { display: flex; align-items: center; gap: 18px; }
+    .eyebrow, .nav-label, .section-index, .micro-label {
+      color: var(--quiet); font: 500 .72rem/1.5 var(--mono);
+      letter-spacing: .12em; text-transform: uppercase;
+    }
+    .header-meta .eyebrow { color: var(--muted); }
+    main { position: relative; isolation: isolate; }
+    .hero {
+      min-height: min(680px, calc(100svh - 84px));
+      display: grid; grid-template-columns: minmax(0, 1fr);
+      align-items: center; padding-block: 104px 112px;
+    }
+    .hero-copy { max-width: 760px; }
+    .hero-kicker { display: flex; align-items: center; gap: 12px; margin: 0 0 27px; }
+    .kicker-line { width: 27px; height: 1px; background: var(--accent); }
+    h1 {
+      max-width: 760px; margin: 0; font-size: clamp(2.8rem, 6.4vw, 5.55rem);
+      line-height: 1.035; font-weight: 570; letter-spacing: -.075em;
+    }
+    h1 span { color: #9eacbf; font-weight: 430; }
+    .hero-intro {
+      max-width: 590px; margin: 29px 0 0; color: var(--muted);
+      font-size: clamp(1.02rem, 1.5vw, 1.17rem); line-height: 1.85; letter-spacing: -.012em;
+    }
+    .hero-actions { display: flex; align-items: center; gap: 24px; margin-top: 37px; flex-wrap: wrap; }
+    .primary-link {
+      display: inline-flex; align-items: center; gap: 11px; padding: 12px 16px;
+      color: #dff5ff; background: var(--accent-soft); border: 1px solid rgba(112,200,238,.32);
+      border-radius: 6px; text-decoration: none; font-size: .9rem; font-weight: 550;
+      transition: background .2s, border-color .2s, transform .2s;
+    }
+    .primary-link:hover { background: rgba(112,200,238,.16); border-color: rgba(112,200,238,.58); transform: translateY(-1px); }
+    .primary-link svg { width: 15px; height: 15px; }
+    .text-link { color: var(--muted); text-decoration: none; font-size: .88rem; }
+    .text-link:hover { color: var(--accent); }
+    .section { border-top: 1px solid var(--line); padding-block: 72px 78px; }
+    .section-heading {
+      display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 35px;
+      margin-bottom: 42px;
+    }
+    .section-index { padding-top: 9px; }
+    h2 { margin: 0; font-size: clamp(1.65rem, 3.1vw, 2.45rem); line-height: 1.2; font-weight: 520; letter-spacing: -.05em; }
+    .section-lead { max-width: 620px; margin: 14px 0 0; color: var(--muted); font-size: .98rem; line-height: 1.8; }
+    .capabilities {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      border: 1px solid var(--line); border-radius: 9px; overflow: hidden;
+    }
+    .capability { min-height: 220px; padding: 27px 25px 29px; }
+    .capability + .capability { border-left: 1px solid var(--line); }
+    .cap-number { color: var(--accent); font: .72rem var(--mono); }
+    h3 { margin: 28px 0 11px; font-size: 1.05rem; font-weight: 560; letter-spacing: -.025em; }
+    .capability p { max-width: 290px; margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.75; }
+    .approach-grid { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 35px; }
+    .approach-steps { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 0; margin-top: 34px; }
+    .step { padding: 0 18px; border-left: 1px solid var(--line); }
+    .step:first-child { padding-left: 0; border-left: 0; }
+    .step-no { color: var(--quiet); font: .7rem var(--mono); }
+    .step strong { display: block; margin-top: 12px; font-size: .92rem; font-weight: 550; }
+    .step p { margin: 8px 0 0; color: var(--muted); font-size: .82rem; line-height: 1.7; }
+    .engagement {
+      display: flex; align-items: center; justify-content: space-between; gap: 32px;
+      padding: 34px 36px; border: 1px solid var(--line); border-radius: 9px;
+      background: linear-gradient(110deg, rgba(112,200,238,.055), transparent 55%);
+    }
+    .engagement h2 { font-size: clamp(1.55rem, 2.8vw, 2.1rem); }
+    .engagement p { max-width: 620px; margin: 11px 0 0; color: var(--muted); font-size: .9rem; line-height: 1.7; }
+    .engagement > .primary-link { flex-shrink: 0; white-space: nowrap; }
+    .engagement .noscript-email { font-family: var(--mono); font-size: .82rem; color: var(--text); }
+    .site-footer {
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+      padding-block: 25px 30px; border-top: 1px solid var(--line);
+      color: var(--quiet); font-size: .75rem;
+    }
+    .footer-links { display: flex; align-items: center; gap: 20px; }
+    .footer-links a { color: var(--muted); text-decoration: none; padding-block: 8px; }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-note { font: .72rem/1.5 var(--mono); letter-spacing: .04em; }
+    .cursor {
+      display: inline-block; width: .62em; height: 1.1em; margin-left: .3em;
+      vertical-align: middle; background-color: var(--cursor);
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink { from, to { opacity: 1; } 50% { opacity: 0; } }
+    #fx-canvas {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      z-index: 0; pointer-events: none; opacity: 0;
+      transition: opacity 0.5s ease-out;
+    }
+    .site-header, main, .site-footer { position: relative; z-index: 1; }
+    .active-effect #fx-canvas { opacity: .42; }
+    @media (max-width: 760px) {
+      .shell { width: min(100% - 40px, var(--content)); }
+      .site-header { min-height: 72px; }
+      .header-meta .eyebrow { display: none; }
+      .hero { min-height: auto; padding-block: 94px 82px; }
+      h1 { max-width: 620px; font-size: clamp(2.75rem, 11vw, 4.65rem); }
+      .section { padding-block: 56px 62px; }
+      .section-heading, .approach-grid { grid-template-columns: 1fr; gap: 15px; }
+      .section-heading { margin-bottom: 30px; }
+      .capabilities { grid-template-columns: 1fr; }
+      .capability { min-height: auto; padding: 24px; }
+      .capability + .capability { border-left: 0; border-top: 1px solid var(--line); }
+      h3 { margin-top: 18px; }
+      .approach-steps { grid-template-columns: repeat(2, minmax(0,1fr)); row-gap: 27px; }
+      .step:nth-child(3) { border-left: 0; padding-left: 0; }
+      .engagement { align-items: flex-start; flex-direction: column; padding: 27px 24px; }
+    }
+    @media (max-width: 420px) {
+      .shell { width: calc(100% - 36px); }
+      .greetings { font-size: .92rem; }
+      .hero { padding-block: 76px 65px; }
+      .hero-actions { align-items: flex-start; flex-direction: column; gap: 17px; }
+      .site-footer { align-items: flex-start; flex-direction: column; }
+      .footer-links { gap: 16px; flex-wrap: wrap; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      /* The Matrix effect is never automatic; an explicit click on Salut opts in. */
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "stati.org",
+    "url": "https://ion.stati.org/",
+    "description": "Technology advisory, architecture, and technical delivery across disciplines and systems.",
+    "address": { "@type": "PostalAddress", "addressLocality": "Bucharest", "addressCountry": "RO" },
+    "areaServed": [
+      { "@type": "Country", "name": "Romania" },
+      { "@type": "Country", "name": "Moldova" },
+      { "@type": "Place", "name": "European Union" }
+    ],
+    "knowsAbout": [
+      "Digital transformation",
+      "Technology strategy",
+      "Digital trust",
+      "Cryptography",
+      "Information security",
+      "Resilient digital infrastructure",
+      "Regulatory compliance",
+      "Technology advisory"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header shell">
+    <div class="greetings">
+      <span>Hello</span><span class="separator" aria-hidden="true">·</span>
+      <span lang="es">Hola</span><span class="separator" aria-hidden="true">·</span>
+      <button class="greeting-trigger" id="salut-trigger" type="button" aria-label="Salut — Matrix effect" aria-pressed="false" title="A small technical detour">Salut</button>
+      <span class="separator" aria-hidden="true">·</span><span lang="ru">Привет</span>
+    </div>
+    <div class="header-meta">
+      <span class="eyebrow">Stati.ORG</span>
+    </div>
+  </header>
+
+  <main id="main-content" class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="hero-kicker"><span class="kicker-line" aria-hidden="true"></span><span class="eyebrow">Digital &amp; technology practice</span></p>
+        <h1 id="hero-title">From ideas<br><span>to running systems.</span></h1>
+        <p class="hero-intro">Architecture and hands-on technical delivery across technology disciplines and systems.</p>
+        <div class="hero-actions">
+          <a class="text-link" href="#pillars">Explore the areas of focus <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pillars" aria-labelledby="pillars-title">
+      <div class="section-heading">
+        <div class="section-index">Areas of focus</div>
+        <div>
+          <h2 id="pillars-title">Core pillars of practice.</h2>
+        </div>
+      </div>
+      <div class="capabilities">
+        <div class="capability">
+          <span class="cap-number">01</span>
+          <h3>Digital Trust &amp; Security</h3>
+          <p>Cryptography, security architecture, risk assessment, and practical controls for digital systems.</p>
+        </div>
+        <div class="capability">
+          <span class="cap-number">02</span>
+          <h3>Resilient Systems</h3>
+          <p>Architecture and operational practices that help critical systems remain reliable under disruption.</p>
+        </div>
+        <div class="capability">
+          <span class="cap-number">03</span>
+          <h3>Strategic Alignment</h3>
+          <p>Turning organisational priorities and regulatory requirements into technical decisions and delivery plans.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="approach" aria-labelledby="approach-title">
+      <div class="approach-grid">
+        <div class="section-index">Approach</div>
+        <div>
+          <h2 id="approach-title">Understand. Architect. Execute. Improve.</h2>
+          <div class="approach-steps">
+            <div class="step"><span class="step-no">01</span><strong>Understand</strong><p>Establish context, constraints, and the real problem.</p></div>
+            <div class="step"><span class="step-no">02</span><strong>Architect</strong><p>A design sized to the problem.</p></div>
+            <div class="step"><span class="step-no">03</span><strong>Execute</strong><p>Deliver carefully, with attention to detail.</p></div>
+            <div class="step"><span class="step-no">04</span><strong>Improve</strong><p>Learn, refine, and build for the long term.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="engagement-title">
+      <div class="engagement">
+        <div>
+          <div class="section-index" style="margin-bottom:13px">Contact</div>
+          <h2 id="engagement-title">Get in touch.</h2>
+          <noscript><p class="noscript-email">GetlnTouch [at] stati [dot] org</p></noscript>
+        </div>
+        <a class="primary-link" href="#contact" data-mail>Send an email <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer shell">
+    <span>© <span id="year">2026</span> stati.org</span>
+    <div class="footer-links">
+      <span class="footer-note">// All rights reserved<span class="cursor" aria-hidden="true" title="#define CONCEPT 生き甲斐"></span></span>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* ---- Matrix effect (opt-in via the "Salut" button) ---- */
+      const canvas = document.getElementById('fx-canvas');
+      const trigger = document.getElementById('salut-trigger');
+      const ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
+
+      if (ctx && trigger) {
+        const glyphs = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*{}/\\()[]+=-|'.split('');
+        const FRAME_MS = 1000 / 60 - 2;   // cap near 60 fps so 120/144 Hz screens don't double the speed
+        let active = false, rafId = null, clearTimer = null, lastFrame = 0;
+        let fontSize = 16, drops = [], rainColor = '#38bdf8';
+
+        // Size lazily: nothing is allocated until the effect is switched on.
+        const init = () => {
+          const dpr = window.devicePixelRatio || 1;
+          const w = window.innerWidth, h = window.innerHeight;
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+          fontSize = Math.max(10, Math.min(16, w / 40)) * dpr;
+          const cols = Math.floor(canvas.width / fontSize);
+          if (drops.length !== cols) drops = Array(cols).fill(1);   // keep columns when only height changes (mobile URL bar)
+          rainColor = getComputedStyle(document.documentElement).getPropertyValue('--fx-rain').trim() || rainColor;
+        };
+
+        const draw = (ts) => {
+          if (!active) return;
+          rafId = requestAnimationFrame(draw);
+          if (ts - lastFrame < FRAME_MS) return;
+          lastFrame = ts;
+
+          // Fade the previous frame towards transparent, so the page's own background
+          // shows through unchanged (the old fill used the previous site's #0f172a).
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.globalCompositeOperation = 'source-over';
+
+          ctx.fillStyle = rainColor;
+          ctx.font = `${fontSize}px monospace`;
+          for (let i = 0; i < drops.length; i++) {
+            ctx.fillText(glyphs[(Math.random() * glyphs.length) | 0], i * fontSize, drops[i] * fontSize);
+            if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+            drops[i]++;
+          }
+        };
+
+        const setActive = (on) => {
+          active = on;
+          trigger.setAttribute('aria-pressed', String(on));
+          document.body.classList.toggle('active-effect', on);
+          clearTimeout(clearTimer);
+          if (on) {
+            drops = [];
+            init();
+            lastFrame = 0;
+            rafId = requestAnimationFrame(draw);
+          } else {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+            // Let the 0.5 s CSS fade-out play before wiping the canvas.
+            clearTimer = setTimeout(() => ctx.clearRect(0, 0, canvas.width, canvas.height), 600);
+          }
+        };
+
+        // A native <button> already fires click on Enter and Space; no extra key handler needed.
+        trigger.addEventListener('click', () => setActive(!active));
+
+        let resizeQueued = false;
+        window.addEventListener('resize', () => {
+          if (!active || resizeQueued) return;
+          resizeQueued = true;
+          requestAnimationFrame(() => { resizeQueued = false; if (active) init(); });
+        });
+      }
+
+      /* ---- Current year in the footer ---- */
+      const year = document.getElementById('year');
+      if (year) year.textContent = new Date().getFullYear();
+
+      /* ---- Email: assembled on interaction, never present in the HTML ---- */
+      const mailUser = 'GetlnTouch';
+      const mailDomain = 'stati.org';
+      document.querySelectorAll('a[data-mail]').forEach((link) => {
+        const arm = () => { link.href = `mailto:${mailUser}@${mailDomain}`; };
+        ['pointerenter', 'focus', 'click'].forEach((type) => link.addEventListener(type, arm, { once: true }));
+      });
+    })();
+  </script>
+  <!--
+-----BEGIN PGP PUBLIC KEY BLOCK-----
+
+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
+A07qBX6ofRpzA9fdf4D7gY8Ev91I
+=MYrI
+-----END PGP PUBLIC KEY BLOCK-----
+-->
+</body>
+</html>
